@@ -1,0 +1,23 @@
+# Not part of the repository
+social-media-content/
+
+# macOS
+.DS_Store
+
+# Secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Office lock files
+~$*
