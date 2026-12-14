@@ -109,12 +109,43 @@ Base64 is **not** encryption. Treat that value like your password.
 
 ## 6. SAP Ariba
 
-We found **no official SAP MCP server for Ariba**. Options to discuss with IT:
+We found **no ready-made MCP server from SAP for Ariba**. But you can create one. This is work for your SAP or IT team.
 
-1. **A third-party MCP server**, for example [CData](https://www.cdata.com/drivers/saparibasource/mcp/). Check cost, licence, what it can read or change, and where your data goes.
-2. **Build one on Ariba's APIs**, for example through SAP API Management.
+### 6.1 SAP's route: SAP Integration Suite
+SAP Integration Suite can turn an API into an MCP server. SAP's tutorials use other APIs, not Ariba, so **the Ariba version is our reading and is untested**.
 
-Then connect it with the steps in section 3, using the sign-in that the server requires.
+**You need**
+- SAP Integration Suite with **API Management** and **Integration Cell** activated, and the roles to use them
+- An **Enhanced, Premium or Trial** service plan (SAP says live use needs Enhanced or Premium)
+- API access for Ariba: its OpenAPI description and sign-in details, from your Ariba administrator
+
+**Steps, in outline**
+1. In Integration Suite, go to **Design > Integrations and APIs** and create an integration package.
+2. Add an **MCP Server**. Choose its source: an HTTP endpoint with an OpenAPI specification, or an API you already have in Integration Suite.
+3. Select the operations that become tools. **Start with read-only ones.**
+4. Set up the sign-in from Integration Suite to Ariba, then **Deploy** to Integration Cell.
+5. In **Developer Hub**, create a product for the MCP server, then **Create New Subscription for Agent**.
+6. From the subscription, note the **Token URL**, **Key** (client ID) and **Secret** (client secret).
+7. Copy the **MCP server URL** from your MCP project.
+
+### 6.2 Connecting it to Copilot Studio (the catch)
+SAP's tutorials sign in with **OAuth client credentials** (app to app): send the Key and Secret to the Token URL, get a token, then send `Authorization: Bearer <token>`.
+
+Copilot Studio's manual OAuth 2.0 option also asks for a sign-in page address (Authorization URL), so **it may not work with this directly**. We have not tested it.
+
+- For a short test: choose **API key**, header `Authorization`, value `Bearer <token>`. The token expires after about an hour.
+- For real use: ask your IT team which sign-in to set up.
+
+### 6.3 Other companies' MCP servers
+These are not from SAP, and we have not tested them.
+
+| Service | What it offers |
+|---|---|
+| [Activepieces](https://www.activepieces.com/mcp/sap-ariba) | Open source; their cloud or your own server; free to start |
+| [Composio](https://composio.dev/toolkits/sap_ariba) | Hosted by Composio; free tier; needs your own Ariba OAuth credentials |
+| [CData](https://www.cdata.com/drivers/saparibasource/mcp/) | Commercial products. Its [older free server](https://github.com/CDataSoftware/sap-ariba-procurement-mcp-server-by-cdata) is archived |
+
+Before using any of them, check the cost, the licence and where your company's data goes, and get approval. Some can **change or delete** records, not only read them.
 
 ---
 
@@ -149,4 +180,5 @@ Ask: `In simple words, what does the GitHub project microsoft/markitdown do?`
 
 - Veeva: [Connect other MCP clients](https://limited.veevavault.dev/ai/vault-ai-mcp/getting-started/connect-other-mcp-clients/), [Authentication](https://limited.veevavault.dev/ai/vault-ai-mcp/getting-started/authentication/), [Prerequisites](https://limited.veevavault.dev/ai/vault-ai-mcp/getting-started/prerequisites/), [API access tokens](https://platform.veevavault.help/en/lr/7239)
 - PTC: [Using the MCP Server for the Windchill AI Assistant](https://support.ptc.com/help/windchill/ai_plugin/en/Windchill_Help_Center/document_vault/WCAIAssistAIPluginMCPServer.html)
+- SAP: [Create an MCP Server for Enterprise AI Agents](https://developers.sap.com/tutorials/integration-suite-mcp-server/), [Build and Govern MCP Servers with SAP Integration Suite](https://developers.sap.com/tutorials/btp-integration-suite-mcp-gateway/)
 - DeepWiki: [documentation](https://docs.devin.ai/work-with-devin/deepwiki-mcp)
