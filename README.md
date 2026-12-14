@@ -28,7 +28,8 @@ copilot-studio-mcp-agent/
 │   └── deepwiki.md             what to type in the Add MCP server form (steps 6 and 7)
 └── docs/
     ├── build-steps.md          the nine steps in plain words
-    └── test-prompts.md         four prompts to test your agent (step 9)
+    ├── test-prompts.md         four prompts to test your agent (step 9)
+    └── connect-veeva-windchill-ariba.md   connecting business systems
 ```
 
 ## Build it in nine steps
@@ -44,6 +45,10 @@ copilot-studio-mcp-agent/
 9. **Test:** in **Preview**, with **Debug mode** on, run the four prompts in [docs/test-prompts.md](docs/test-prompts.md).
 
 Every step in more detail: [docs/build-steps.md](docs/build-steps.md).
+
+## Connecting your company's own system
+
+Servers that need a sign-in work from the same **Add MCP server** form. See the walkthrough for [Veeva Vault, PTC Windchill and SAP Ariba](docs/connect-veeva-windchill-ariba.md). It is based on public vendor documentation; we have not tested these three systems.
 
 ## Honest limits
 
