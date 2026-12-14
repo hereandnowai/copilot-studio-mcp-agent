@@ -29,7 +29,7 @@ copilot-studio-mcp-agent/
 └── docs/
     ├── build-steps.md          the nine steps in plain words
     ├── test-prompts.md         four prompts to test your agent (step 9)
-    └── connect-veeva-windchill-ariba.md   connecting business systems
+    └── bonus/                  extra reading, not covered in the video
 ```
 
 ## Build it in nine steps
@@ -45,10 +45,6 @@ copilot-studio-mcp-agent/
 9. **Test:** in **Preview**, with **Debug mode** on, run the four prompts in [docs/test-prompts.md](docs/test-prompts.md).
 
 Every step in more detail: [docs/build-steps.md](docs/build-steps.md).
-
-## Connecting your company's own system
-
-Servers that need a sign-in work from the same **Add MCP server** form. See the walkthrough for [Veeva Vault, PTC Windchill and SAP Ariba](docs/connect-veeva-windchill-ariba.md). It is based on public vendor documentation; we have not tested these three systems.
 
 ## Honest limits
 
@@ -66,6 +62,10 @@ Servers that need a sign-in work from the same **Add MCP server** form. See the 
 - Configure user authentication for tools (Microsoft Learn): https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-enduser-authentication
 - DeepWiki MCP server: https://docs.devin.ai/work-with-devin/deepwiki-mcp
 - What is the Model Context Protocol: https://modelcontextprotocol.io/docs/getting-started/intro
+
+## Bonus (not covered in the video)
+
+You don't need this to follow the video. It is extra reading on [connecting Veeva Vault, PTC Windchill and SAP Ariba](docs/bonus/connect-veeva-windchill-ariba.md), based on public vendor documentation; we have not tested these three systems.
 
 ## License
 
