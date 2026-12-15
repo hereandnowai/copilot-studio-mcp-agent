@@ -67,6 +67,8 @@ Every step in more detail: [docs/build-steps.md](docs/build-steps.md).
 
 You don't need this to follow the video. It is extra reading on [connecting Veeva Vault, PTC Windchill and SAP Ariba](docs/bonus/connect-veeva-windchill-ariba.md), based on public vendor documentation; we have not tested these three systems.
 
+Ten more agents to build, with exact steps and sample files: [Agent 1](docs/bonus/agent-01-work-instruction-assistant.md) · [2](docs/bonus/agent-02-root-cause-coach.md) · [3](docs/bonus/agent-03-training-quiz.md) · [4](docs/bonus/agent-04-nonconformance-report-drafter.md) · [5](docs/bonus/agent-05-machine-troubleshooting-assistant.md) · [6](docs/bonus/agent-06-shift-handover.md) · [7](docs/bonus/agent-07-pfmea-assistant.md) · [8](docs/bonus/agent-08-downtime-and-scrap-analyzer.md) · [9](docs/bonus/agent-09-capa-follow-up.md) · [10](docs/bonus/agent-10-engineering-change-impact.md). All use made-up data.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Microsoft and Copilot Studio are trademarks of the Microsoft group of companies. GitHub is a trademark of GitHub, Inc. DeepWiki is a product of Cognition.
