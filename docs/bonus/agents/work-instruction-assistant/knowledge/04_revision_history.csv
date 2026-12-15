@@ -1,0 +1,8 @@
+document_id,document_title,revision,effective_date,step,change,reason,station_effect,training_needed,approved_by_role
+WI-PRESS-03,Setting up Press P-4,A,2026-02-10,All,First release,New press P-4 installed,New document for the press,Yes: all Press P-4 setup technicians,Quality engineer
+WI-PRESS-03,Setting up Press P-4,B,2026-10-12,7,Second clamp bolt pass raised from 80 N·m to 85 N·m,Die moved slightly during trial runs,Setup technicians use the new torque value,Yes: read the change sheet,Quality engineer
+WI-PRESS-03,Setting up Press P-4,B,2026-10-12,8,New step added: feed guard interlock check,Guard check added after an internal audit,Extra check before the trial strokes,Yes: demonstrate on the press,Quality engineer
+WI-PRESS-03,Setting up Press P-4,B,2026-10-12,9 to 12,Former steps 8 to 11 renumbered to 9 to 12,Step 8 inserted above them,Step numbers on station copies change,Yes: point out the new numbers,Quality engineer
+WI-PRESS-03,Setting up Press P-4,B,2026-10-12,11,Trial strokes raised from 3 to 5,More trial strokes give a clearer first-part check,Five trial strokes before the first part is inspected,Yes: read the change sheet,Quality engineer
+WI-CMM-01,Coordinate measuring inspection of housing HS-220,A,2026-04-03,All,First release,New CMM program CMM-HS220-A,New document for the CMM station,Yes: all CMM inspectors,Quality engineer
+WI-GOWN-02,Gowning for Cleanroom Suite 2,A,2026-05-20,All,First release,New cleanroom suite opened,New document for the gowning room,Yes: everyone who enters Cleanroom Suite 2,Quality manager

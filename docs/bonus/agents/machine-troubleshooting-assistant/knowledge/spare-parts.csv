@@ -1,0 +1,15 @@
+part_number,description,used_for_cause,location,stock_on_hand,reorder_level,count_note
+SP-1001,Heater band 220 V 80 mm,Heater band failure,Shelf A-2,6,4,Check the shelf count before ordering
+SP-1002,Thermocouple probe type K,Temperature sensor fault,Shelf A-3,5,5,Ask the lead before using the last probe
+SP-1003,Nozzle tip 3 mm steel,Nozzle blockage,Shelf B-1,3,4,Nozzle tips wear so check the shelf first
+SP-1004,Hydraulic hose 1/2 inch 1 m,Hydraulic oil leak,Shelf C-4,8,4,Keep hoses out of direct sun
+SP-1005,Hydraulic oil ISO 46 20 L pail,Hydraulic oil leak,Floor store F-1,2,2,Store the pail with its lid closed
+SP-1006,Safety gate switch,Safety gate interlock fault,Shelf B-3,3,2,Test the gate after each swap
+SP-1007,Clamp pressure sensor 0-250 bar,Clamp pressure low,Shelf C-1,1,2,Used only for clamp checks
+SP-1008,Dryer filter element,Dryer fault,Shelf D-2,10,6,Change the filter on the dryer schedule
+SP-1009,Heater connector plug 12-pin,Heater band failure,Shelf A-4,12,10,Check the pin count before use
+SP-1010,O-ring seal kit for nozzle,Nozzle blockage,Shelf B-2,4,6,Used together with nozzle tips
+SP-1011,Dryer desiccant cartridge,Dryer fault,Shelf D-1,2,3,Keep dry and sealed until fitted
+SP-1012,Interlock relay 24 V,Safety gate interlock fault,Shelf B-4,6,3,Test the gate after each swap
+SP-1013,Gate interlock cable 5 m,Safety gate interlock fault,Shelf B-5,4,2,Check the cable length before cutting
+SP-1014,Clamp hydraulic gauge 0-400 bar,Clamp pressure low,Shelf C-2,2,2,Gauge is for clamp checks only

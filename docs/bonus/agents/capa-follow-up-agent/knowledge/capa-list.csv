@@ -1,0 +1,13 @@
+capa_number,owner_email,action,risk,opened_date,due_date,stage,status,last_note
+CAPA-2026-001,emma.clarke@example.com,Replace worn seal on sterile-pack sealing jig,High,2026-09-28,2026-11-20,implement,Open,Seal ordered and fitting not yet booked
+CAPA-2026-002,liam.novak@example.com,Add second-person check to label lot printing,Medium,2026-10-05,2026-12-05,verify,Open,Check written and two sign-offs still missing
+CAPA-2026-003,olivia.ramirez@example.com,Update supplier change-notice form,Low,2026-07-14,2026-10-30,close,Closed,Form updated and signed by quality
+CAPA-2026-004,noah.bennett@example.com,Recalibrate torque drivers on Line B,Medium,2026-10-12,2026-12-15,implement,Open,Two drivers done and the rest are pending
+CAPA-2026-005,sophia.lind@example.com,Retrain operators on glove-box gasket check,Low,2026-11-02,2026-12-20,investigate,Open,Gasket failures being counted for the last month
+CAPA-2026-006,lucas.meyer@example.com,Correct mold temperature alarm threshold,High,2026-09-02,2026-11-05,verify,Open,New threshold set and waiting for quality review
+CAPA-2026-007,emma.clarke@example.com,Add expiry date field to cleaning log template,Low,2026-06-22,2026-09-30,close,Closed,Template updated and checked on the floor
+CAPA-2026-008,liam.novak@example.com,Revise deburring work instruction,Medium,2026-11-18,2027-01-15,investigate,Open,Draft revision is in review with the shift leads
+CAPA-2026-009,olivia.ramirez@example.com,Improve storage labels for returned parts,Low,2026-10-20,2026-12-01,implement,Open,Labels ordered and not yet on the shelves
+CAPA-2026-010,noah.bennett@example.com,Verify sealing fixture alignment after repair,Medium,2026-08-11,2026-12-01,close,Closed,Alignment checked and signed off
+CAPA-2026-011,sophia.lind@example.com,Update cleaning validation record template,Low,2026-11-25,2027-02-28,open,Open,Template request logged and not started yet
+CAPA-2026-012,lucas.meyer@example.com,Confirm training records for new hires,Medium,2026-10-27,2026-12-10,implement,Open,Records checked for three of eight new hires

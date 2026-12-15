@@ -1,0 +1,13 @@
+Document number,Title,Related part,Current revision,Owner role
+DOC-1001,Assembly work instruction for infusion pump housing,CD-2041,C,Process Engineer
+DOC-1002,Final inspection procedure for infusion pump housing,CD-2041,B,Quality Engineer
+DOC-1003,Drawing of infusion pump housing wall and mounting holes,CD-2041,D,Design Engineer
+DOC-1004,Drawing of pump housing cover,CD-2042,B,Design Engineer
+DOC-1005,Assembly work instruction for pump housing cover,CD-2042,A,Process Engineer
+DOC-1006,Packaging specification for pump housing cover,CD-2042,B,Packaging Engineer
+DOC-2010,Test procedure for glucose sensor module,CD-3107,C,Test Engineer
+DOC-2011,Calibration work instruction for glucose sensor module,CD-3107,A,Test Engineer
+DOC-2012,Drawing of sensor holder in glucose sensor module,CD-3107,C,Design Engineer
+DOC-3001,Purchase specification for sensor adhesive,CD-3108,A,Purchasing Buyer
+DOC-3002,Incoming inspection plan for sensor adhesive,CD-3108,A,Supplier Quality Engineer
+DOC-4001,Instructions-for-use text and labeling for the device,CD-4450,B,Regulatory Specialist

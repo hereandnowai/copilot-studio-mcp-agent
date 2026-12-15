@@ -1,0 +1,13 @@
+Document number,Roles that must be trained,Sign-off needed
+DOC-1001,Assembler; Production Supervisor,Yes
+DOC-1002,Quality Inspector; Production Supervisor,Yes
+DOC-1003,Design Engineer; Process Engineer; Quality Inspector,Yes
+DOC-1004,Assembler,No
+DOC-1005,Assembler; Production Supervisor,Yes
+DOC-1006,Packaging Operator; Quality Inspector,Yes
+DOC-2010,Test Technician; Quality Inspector,Yes
+DOC-2011,Test Technician,Yes
+DOC-2012,Design Engineer; Process Engineer,No
+DOC-3001,Purchasing Buyer; Supplier Quality Engineer,Yes
+DOC-3002,Quality Inspector; Supplier Quality Engineer,Yes
+DOC-4001,Regulatory Specialist; Production Supervisor,Yes

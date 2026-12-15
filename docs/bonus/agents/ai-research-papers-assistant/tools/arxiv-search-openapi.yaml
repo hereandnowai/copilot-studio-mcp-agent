@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: arXiv search (classroom test)
+  version: 1.0.0
+  description: >-
+    Searches the public arXiv API for papers. The API returns an Atom XML feed,
+    not JSON, so a custom connector may not parse the results cleanly.
+    Use only for a classroom test. No API key is needed.
+servers:
+  - url: https://export.arxiv.org
+paths:
+  /api/query:
+    get:
+      operationId: SearchArxivPapers
+      summary: Search arXiv papers by field and keyword
+      description: >-
+        Example search_query values: cat:cs.AI AND all:agent, or
+        cat:cs.LG AND all:forgetting. Keep max_results small.
+      parameters:
+        - name: search_query
+          in: query
+          required: true
+          description: Field and keyword, for example cat:cs.AI AND all:agent
+          schema:
+            type: string
+          example: cat:cs.AI AND all:agent
+        - name: start
+          in: query
+          required: false
+          description: Index of the first result, starting at 0
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: max_results
+          in: query
+          required: false
+          description: Number of results to return (keep it small for a test)
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 20
+            default: 5
+        - name: sortBy
+          in: query
+          required: false
+          description: Field to sort by
+          schema:
+            type: string
+            enum:
+              - relevance
+              - lastUpdatedDate
+              - submittedDate
+            default: relevance
+        - name: sortOrder
+          in: query
+          required: false
+          description: Sort direction
+          schema:
+            type: string
+            enum:
+              - ascending
+              - descending
+            default: descending
+      responses:
+        '200':
+          description: An Atom XML feed with one entry per paper (id, title, authors, published date, summary and categories)
+          content:
+            application/atom+xml:
+              schema:
+                type: string
+        '400':
+          description: The search could not be understood. Check search_query.
+        '503':
+          description: arXiv is busy. Wait a few seconds and try again.
