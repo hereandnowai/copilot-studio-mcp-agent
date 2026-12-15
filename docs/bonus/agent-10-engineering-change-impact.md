@@ -60,6 +60,6 @@ A good answer lists WI-PRESS3-01 (revision B) and WI-PRESS3-02 (revision A), wit
 
 ## Try next
 
-- Connect the agent to your company's document system through an MCP server. This needs IT approval. See the bonus guide `connect-veeva-windchill-ariba.md` in this folder for the steps and the sign-in questions to ask.
+- Connect the agent to your company's document system through an MCP server. This needs IT approval first. Ask IT three questions: is there an MCP server for the system, how does it sign in, and who can use it.
 
 > Labels follow the standard agent builder. On the Microsoft Copilot harness, use the **Build** tab and **Preview**.
