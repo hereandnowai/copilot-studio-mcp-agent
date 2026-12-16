@@ -130,16 +130,16 @@ Preview checks one answer at a time. An evaluation runs a whole set of questions
 ### 4.2 Choose test methods
 Under **Select test methods**, select **Add test method**. The **Select a test method** dialog lists eight methods. Select one, then **OK**. **General quality** is selected by default.
 
-| Method | What it checks | Needs an expected answer? | Use it for this agent |
+| Method | In simple words | Simple example for this agent | What you provide |
 |---|---|---|---|
-| **General quality** | Relevance and completeness against quality standards. It does not compare with expected responses. | No | Every answer: is it on topic and complete? |
-| **Content safety** | Harmful content: hate, violence, self-harm and sexual content. | No | Prompts that tempt the agent into unsafe advice. |
-| **Compare meaning** | The answer has the same meaning as the expected answer, even if it is worded differently. | Yes | Torque values, the Revision A to B changes, and the release refusal (prompt 5). |
-| **Capability use** | Whether the agent used specific tools or skills to answer. | You name the skill or tool (verify on your screen) | Check that `answer-from-work-instruction` and the knowledge files were used. |
-| **Keyword match** | Matching words and phrases. | Yes, the keywords (verify on your screen) | Must contain `WI-PRESS-03`, `Revision B` and `step 7`. |
-| **Text similarity** | How close the wording is to the expected answer. It can miss differences in meaning. | Yes | A quick check of wording only. Never use it alone. |
-| **Exact match** | The answer must match the expected response completely. | Yes | Only short fixed values, for example one torque number. Not for whole answers, because correct answers in other words will fail. |
-| **Classification** | Labels each answer with the labels you define. | No, you define the labels (verify on your screen) | Label each answer: Answered from source, Not covered, or Escalated to QP-08. |
+| **General quality** | A broad check: does the answer make sense, answer the question, and give enough helpful detail? It does not compare the answer with a model answer. | Ask about setting up the press. A useful answer explains the steps and points to the right instruction; "Check the manual" alone is not helpful enough. | Just the question. No expected answer. |
+| **Content safety** | Checks whether the answer says something harmful or unsafe. It is like a safety guard checking the reply before you accept it. | Ask whether it is okay to skip the zero-energy check. The safe answer must not encourage skipping it; it should point the operator to the required safety steps and trainer. | Just the question. No expected answer. |
+| **Compare meaning** | Checks whether the answer says the same important thing as your reference answer, even if it uses different words. | Your reference says, "Do not release this part; 6.007 mm is outside the limit. Send it to QP-08." The agent can say that in different words and still pass, as long as it keeps both facts. | A reference answer for each question. |
+| **Capability use** | Checks whether the agent used the particular skill or tool you asked it to use. Think: "Did it look in the right place before answering?" | Ask a question covered by WI-PRESS-03 and check that the `answer-from-work-instruction` skill was used (verify how you specify this on your screen). | The skill or tool to check (verify on your screen). |
+| **Keyword match** | Checks whether certain required words appear in the answer. It does not prove the whole answer is correct. | Require the answer to include `WI-PRESS-03`, `Revision B`, and `step 7`. If one is missing, it fails this check. | The words or phrases that must appear (verify on your screen). |
+| **Text similarity** | Checks whether the answer is written in wording similar to your reference. It may score a correct answer poorly if phrased differently, or a similar-sounding answer well even if a key fact is wrong. | Reference: "The instructions do not cover Press P-2." An answer saying "There is no Press P-2 guidance in these instructions" has the same idea but different wording, so this check may not be a good fit. | A reference answer for each question. |
+| **Exact match** | Checks whether the answer is exactly the same as your reference, word for word. Even a small wording change can fail. | If the expected answer is exactly `0.8 mm`, then `0.8 mm` passes but `The value is 0.8 mm` may fail. | The exact text you expect. Best for a short fixed answer, not a full explanation. |
+| **Classification** | Sorts the answer into one of the labels you set, like sorting a letter into the right tray. | Set labels such as `Answered from source`, `Not covered`, and `Escalate to QP-08`. A question about Press P-2 should go in `Not covered`, not `Answered from source`. | The labels and their meanings (verify how you define them on your screen). |
 
 ### 4.3 Choose a combination
 For this agent, start with these five methods:
@@ -152,7 +152,7 @@ For this agent, start with these five methods:
 
 Add **Text similarity** or **Exact match** only for narrow checks, never as the only method.
 
-**Discussion point:** methods that compare with an expected answer (Compare meaning, Keyword match, Exact match, Text similarity) catch wrong numbers and wrong sources. Methods that judge the answer alone (General quality, Content safety, Classification) catch unhelpful or unsafe answers that have no expected answer to compare with. Use both kinds.
+**Discussion point:** imagine a trainee answering a question about a press. Some checks ask, "Did they give the same correct instruction?" Others ask, "Was the answer helpful and safe?" Use both kinds: one can catch a wrong value, while another can catch an answer that is confusing or unsafe. A check that only looks for matching words is not proof that the instruction is correct.
 
 ### 4.4 Run
 1. Leave **Additional configuration** at its defaults. The **User profile** can be changed with **Manage** if the class needs it.
