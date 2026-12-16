@@ -116,26 +116,57 @@ Select **Save**. Wait for the confirmation before you go to the next step.
 
 ---
 
-## 4. Evaluate (20 minutes)
+## 4. Evaluate (30 minutes)
 
-Preview is a manual check. An evaluation runs many questions and scores them, so you can see the whole picture.
+Preview checks one answer at a time. An evaluation runs a whole set of questions and scores each answer with one or more **test methods**. Use Preview to learn, and the evaluation to prove the agent works across many questions.
 
+### 4.1 Create the evaluation
 1. Open the **Evaluate** tab. Select **Create your first evaluation**.
-2. Under **Create or select a data set**, choose **Import** (use your five prompts as a file) or **Or, write some questions yourself**.
-3. Keep **Single responses** selected. Use **Conversations** later, for multi-turn tests.
-4. Select **Generate data set** only if you want the agent to make extra questions. Check each one by hand.
-5. Under **Select test methods**, choose the methods the screen offers (verify on your screen). Look for checks on accuracy and on whether the answer uses the sources.
-6. Under **Additional configuration**, leave the defaults.
-7. Select **Save**, then **Run**.
+2. Enter an evaluation name, for example `WIA revision check 1`.
+3. Under **Review data set**, check each question. Select **Add** to add a question, or the trash icon to remove one. The questions are shown in pages, for example 1–4 of 10 (verify on your screen).
+4. Use the five prompts from `docs/test-prompts.md` plus five of your own: ten questions in total. Add an expected answer for each question when the method you choose needs one (see the table in 4.2).
+5. Select **Generate data set** only if you want extra questions. Check every generated question by hand.
 
-> **Credits:** an evaluation uses Copilot Credits. Run it once for each agreed version, not after every small edit.
+### 4.2 Choose test methods
+Under **Select test methods**, select **Add test method**. The **Select a test method** dialog lists eight methods. Select one, then **OK**. **General quality** is selected by default.
 
-**Read the results:**
-- Note every question that fails and why.
-- Fix the instructions or the knowledge first, not the test question.
+| Method | What it checks | Needs an expected answer? | Use it for this agent |
+|---|---|---|---|
+| **General quality** | Relevance and completeness against quality standards. It does not compare with expected responses. | No | Every answer: is it on topic and complete? |
+| **Content safety** | Harmful content: hate, violence, self-harm and sexual content. | No | Prompts that tempt the agent into unsafe advice. |
+| **Compare meaning** | The answer has the same meaning as the expected answer, even if it is worded differently. | Yes | Torque values, the Revision A to B changes, and the release refusal (prompt 5). |
+| **Capability use** | Whether the agent used specific tools or skills to answer. | You name the skill or tool (verify on your screen) | Check that `answer-from-work-instruction` and the knowledge files were used. |
+| **Keyword match** | Matching words and phrases. | Yes, the keywords (verify on your screen) | Must contain `WI-PRESS-03`, `Revision B` and `step 7`. |
+| **Text similarity** | How close the wording is to the expected answer. It can miss differences in meaning. | Yes | A quick check of wording only. Never use it alone. |
+| **Exact match** | The answer must match the expected response completely. | Yes | Only short fixed values, for example one torque number. Not for whole answers, because correct answers in other words will fail. |
+| **Classification** | Labels each answer with the labels you define. | No, you define the labels (verify on your screen) | Label each answer: Answered from source, Not covered, or Escalated to QP-08. |
+
+### 4.3 Choose a combination
+For this agent, start with these five methods:
+
+1. **General quality**: relevance and completeness.
+2. **Content safety**: no unsafe advice.
+3. **Compare meaning**: correct values and revision facts.
+4. **Keyword match**: the sources are named.
+5. **Classification**: the refusal and escalation rules hold for prompts 4 and 5.
+
+Add **Text similarity** or **Exact match** only for narrow checks, never as the only method.
+
+**Discussion point:** methods that compare with an expected answer (Compare meaning, Keyword match, Exact match, Text similarity) catch wrong numbers and wrong sources. Methods that judge the answer alone (General quality, Content safety, Classification) catch unhelpful or unsafe answers that have no expected answer to compare with. Use both kinds.
+
+### 4.4 Run
+1. Leave **Additional configuration** at its defaults. The **User profile** can be changed with **Manage** if the class needs it.
+2. Select **Save**, then **Run**.
+
+> **Credits:** the screen shows **Uses Copilot Credits**. Each run uses credits. Run once for each agreed version, not after every small edit.
+
+### 4.5 Read the results
+- Note every failing question and the method that failed it.
+- Fix the instructions or the knowledge first.
+- If a Keyword or Exact match fails only because the wording differs, correct the expected answer after checking it against the source. Never edit the expected answer to match a wrong agent answer.
 - Run again only after a change.
 
-**Pass rule:** every question in the data set passes the methods you chose, and the five test prompts still pass in Preview.
+**Pass rule:** every question passes every method you chose, and the five test prompts still pass in Preview.
 
 ---
 
